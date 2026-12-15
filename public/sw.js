@@ -1,4 +1,4 @@
-const C='viagem-mxp75odc0ay9e',CORE=['./','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const C='viagem-mxp83r79g9yld',CORE=['./','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 const FONT_CSS='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap';
 // instala já com tudo, inclusive as fontes, para abrir sem internet desde a segunda vez
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(async c=>{await c.addAll(CORE);
