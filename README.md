@@ -11,3 +11,5 @@ Não edite à mão: gere de novo pelo app e substitua tudo em `public/`.
 - `og.png`: miniatura que aparece ao compartilhar o link no WhatsApp
 
 O deploy é feito pelo Cloudflare a cada push na `main` (configuração em `wrangler.jsonc`).
+
+Última geração: 15 dez 2026.
