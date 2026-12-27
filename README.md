@@ -12,4 +12,4 @@ Não edite à mão: gere de novo pelo app e substitua tudo em `public/`.
 
 O deploy é feito pelo Cloudflare a cada push na `main` (configuração em `wrangler.jsonc`).
 
-Última geração: 15 dez 2026.
+Última geração: 27 dez 2026.
