@@ -3,6 +3,8 @@
   "name": "atacama-2027",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
+  // não apaga no deploy as variáveis cadastradas pelo painel
+  "keep_vars": true,
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

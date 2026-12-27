@@ -51,7 +51,11 @@ async function api(req, env, ctx, path) {
   const m = req.method;
 
   if (path === 'data' && m === 'GET') return json(await readAll(db));
-  if (path === 'auth' && m === 'GET') return (await okKey(req, env)) ? json({ ok: true }) : json({ error: 'chave recusada' }, 403);
+  if (path === 'auth' && m === 'GET') {
+    if (await okKey(req, env)) return json({ ok: true });
+    const n = (env.EDIT_KEY || '').length;
+    return json({ error: !n ? 'o segredo EDIT_KEY ainda não está valendo no Cloudflare' : n < 16 ? 'o EDIT_KEY tem menos de 16 caracteres' : 'a chave da URL é diferente do EDIT_KEY' }, 403);
+  }
 
   if (path.startsWith('img/')) {
     const id = path.slice(4);
