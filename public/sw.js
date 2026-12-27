@@ -1,4 +1,4 @@
-const C='viagem-mxq27lk3c9d2f',CORE=['./','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const C='viagem-mxq5d0p4h1n8c',CORE=['./','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 const FONT_CSS='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap';
 // instala já com tudo, inclusive as fontes, para abrir sem internet desde a segunda vez
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(async c=>{await c.addAll(CORE);
@@ -9,6 +9,8 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 const put=(r,res)=>{if(res&&(res.ok||res.type==='opaque')){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res};
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
   if(u.searchParams.has('vgcheck'))return;
+  // a base de dados vem sempre da internet (a página guarda a própria cópia); só as fotos ficam no cache
+  if(u.origin===location.origin&&u.pathname.startsWith('/api/')&&!u.pathname.startsWith('/api/img/'))return;
   if(r.mode==='navigate'&&u.origin===location.origin){
     // abre na hora com o que está guardado; em paralelo busca a versão nova e avisa a página se mudou
     e.respondWith(caches.match('./').then(cached=>{

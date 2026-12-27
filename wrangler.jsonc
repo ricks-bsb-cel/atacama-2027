@@ -1,10 +1,19 @@
 {
-  // Site estático da viagem, servido pelo Cloudflare Workers (static assets)
+  // Site da viagem no Cloudflare Workers: arquivos estáticos + uma pequena API (/api) com a base dos cards públicos
   "name": "atacama-2027",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
-  }
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*"]
+  },
+  // sem database_id: o Cloudflare cria a base sozinho no primeiro deploy
+  "d1_databases": [
+    { "binding": "DB", "database_name": "atacama-2027" }
+  ]
+  // A chave de edição NÃO fica aqui: cadastre o segredo EDIT_KEY no painel do Cloudflare
+  // (Workers → atacama-2027 → Settings → Variables and Secrets → tipo "Secret").
 }
